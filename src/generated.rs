@@ -38,6 +38,7 @@ pub enum Set {
     DesktopDeadline(listener_library::DesktopDeadline),
     Budget(listener_library::TextBudget),
     RecordingSettings(listener_library::RecordingSettings),
+    Wording(listener_library::Wording),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]

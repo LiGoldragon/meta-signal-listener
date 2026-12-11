@@ -1,5 +1,20 @@
 # Upgrades
 
+## 1.2.0 — Set::Wording
+
+On listener-library 0.4.0, Signal 13 (5864ab8), datom-codec 0.40 (740e59ca)
+and Ethos Zero 36 (e6081fcc).
+
+`Set` has a new arm, `Wording`, which sets the whole wording of the Nexus:
+`Configure.Wording.{ ... }` carries a `Wording` of listener-library 0.4.0. The
+`Configuration` answer carries the wording, because `Wording` is the last field
+of `Configuration`. The Nexus refuses a wording with a slot its phrase cannot
+fill as `Refused.InvalidValue`. No other type changes.
+
+To upgrade: repin the crate; a consumer that matches `Set` handles the new arm,
+and one that builds a `Configuration` gives a `Wording`. The Nexus, the
+translator and the clients are deployed together, for the wire forms changed.
+
 ## 1.1.1 — the docs describe the current contract
 
 The README and ARCHITECTURE (and AGENTS and skills) were rewritten to the

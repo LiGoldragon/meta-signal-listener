@@ -4,11 +4,11 @@ Signal
   :listener_library:Kilobits :listener_library:Source :listener_library:HistoryLength
   :listener_library:ConfigurationValue.Configuration :listener_library:Program :listener_library:Directory
   :listener_library:RecordingSettings :listener_library:Segmenting :listener_library:JobId :listener_library:Moment :listener_library:Text
-  :listener_library:TextBudget :listener_library:Seconds :listener_library:Stall :listener_library:Reopenings :listener_library:StartDeadline :listener_library:DesktopDeadline ]
+  :listener_library:TextBudget :listener_library:Seconds :listener_library:Stall :listener_library:Reopenings :listener_library:StartDeadline :listener_library:DesktopDeadline :listener_library:Wording ]
 [ Configure.Set Configuration Remember.{ Moment Text } Subscribe ]
 [ Configured.Set Configuration.ConfigurationValue Remembered.JobId Subscribed.Stream<ConfigurationValue Set>
   Refused.[ UnknownBackend InvalidValue ] ]
 [ Set.[ Backend RemoveBackend.BackendName Order.⟦BackendName⟧ Delivery Sequence
     AudioKept.Retention TextKept.Retention AddTerm.Term RemoveTerm.Term Kilobits Source
     HistoryLength PasteProgram.Program CopyProgram.Program SecretProgram.Program
-    AudioDirectory.Directory LiveDirectory.Directory Segmenting Stall Reopenings StartDeadline DesktopDeadline Budget.TextBudget RecordingSettings ] ]
+    AudioDirectory.Directory LiveDirectory.Directory Segmenting Stall Reopenings StartDeadline DesktopDeadline Budget.TextBudget RecordingSettings Wording ] ]

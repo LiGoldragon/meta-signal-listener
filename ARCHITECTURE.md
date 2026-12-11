@@ -9,7 +9,7 @@ client <- translator <- Nexus     (Output)
 
 ## What the crate holds
 
-- `ethos/meta.ethos`, the contract: its imports, its four inputs, its outputs and its one type, `Set`.
+- `ethos/meta.ethos`, the contract: its imports, its four inputs, its outputs and its one type, `Set`, which has one arm for each value of the configuration, the whole `Wording` among them.
 - `src/generated.rs`, generated from it by Ethos Zero and committed. `build.rs` generates again at build and fails when the committed file differs.
 - `src/lib.rs`, which re-exports the generated file and holds the constant `ETHOS`.
 
