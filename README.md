@@ -1,6 +1,6 @@
 # meta-signal-listener
 
-The Signal of the Listener Nexus's meta socket: the four inputs a client sends to set, read and watch Listener's configuration and to record a past text, and the output that answers each.
+The meta contract of the Listener Nexus: the four inputs to set, read and watch Listener's configuration and to record a past text, and the output that answers each. A client writes an input as a datom to the translator's meta socket, `listener-meta-translator.sock`. The translator carries it to the Nexus's meta socket, `listener-meta.sock`, as a `listener-wire` `meta_call` frame that adds the caller, and carries the answer back the same way.
 
 Every type is generated from `ethos/meta.ethos` by Ethos Zero 36.0.0 into `src/generated.rs`; `build.rs` regenerates it at build and fails when the committed file differs. `ETHOS` is the authored source. The crate declares one type of its own, `Set`; every value it carries is imported from `listener-library` 0.4.0 (`Backend`, `BackendName`, `Delivery`, `Sequence`, `Retention`, `Term`, `Source`, `Segmenting`, `TextBudget`, `RecordingSettings`, `Wording`, `Configuration` and the rest). It holds no I/O and no behaviour, and does not depend on `signal-listener`, the contract of the ordinary socket.
 
@@ -19,7 +19,7 @@ Subscribe
 
 ## Outputs
 
-`Configured.Set` answers `Configure` with the value recorded. `Configuration.ConfigurationValue` answers `Configuration`, where `ConfigurationValue` is `listener-library`'s `Configuration` under another name, so that the input and its output keep their own names. `Remembered.JobId` answers `Remember`. `Subscribed` answers `Subscribe` with a `signal::Frame<Configuration, Set>`: `Opened` carries the configuration, `Changed` carries the `Set` made, and `Lagged` carries the whole configuration anew. The Nexus holds the same stream as `signal::Stream`, in the `Answer` the generated `Answerable` returns after the Nexus implements the generated `Answering`.
+`Configured.Set` answers `Configure` with the value recorded. `Configuration.ConfigurationValue` answers `Configuration`, where `ConfigurationValue` is `listener-library`'s `Configuration` under another name, so that the input and its output keep their own names. `Remembered.JobId` answers `Remember`. `Subscribed` answers `Subscribe` with a `signal::Frame<Configuration, Set>`: `Opened` carries the configuration, `Changed` carries the `Set` made, and `Lagged` carries the whole configuration anew. In the Nexus the stream is a `signal::Stream`, held by the generated `Answer`. The crate also generates the traits `Answering` and `Answerable`; Listener's Nexus does not use them: its owner matches each Input and builds the `Answer` itself, and its dispatcher writes it out.
 
 `Refused.[ UnknownBackend InvalidValue ]` may answer any input; `UnknownBackend` carries the backend name.
 
@@ -32,4 +32,4 @@ Refused.InvalidValue
 
 ## Features
 
-`default` is empty. `datom` adds the Datom Codec derives to every type, and carries `listener-library/datom` and `signal/datom`. The rkyv derives are always on.
+`default` is empty. `datom` adds the Datom Codec derives to every generated type but `Answer`, and carries `listener-library/datom` and `signal/datom`. The rkyv derives are always on, on the same types. `Answer` lives only inside the Nexus: it can hold a `signal::Stream`, and has neither derive.

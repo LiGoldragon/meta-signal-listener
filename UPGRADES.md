@@ -1,5 +1,17 @@
 # Upgrades
 
+## 1.2.1 — the docs corrected after audit
+
+From ListenerAstra's audit of 1.1.1 (sgav). The README names the endpoints: a
+client writes its datom to the translator's meta socket, and the translator
+carries it to the Nexus's meta socket in a `meta_call` frame. It says that
+Listener's Nexus builds its `Answer` itself rather than through the generated
+`Answering` and `Answerable`, and that `Answer` has neither the Datom nor the
+rkyv derives. ARCHITECTURE says which types are imported from
+`listener-library` and which are this crate's own. The types are unchanged.
+
+To upgrade: repin the crate. Nothing else changes for a user or an operator.
+
 ## 1.2.0 — Set::Wording
 
 On listener-library 0.4.0, Signal 13 (5864ab8), datom-codec 0.40 (740e59ca)
