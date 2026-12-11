@@ -2,7 +2,7 @@
 
 The meta contract of the Listener Nexus: the four inputs to set, read and watch Listener's configuration and to record a past text, and the output that answers each. A client writes an input as a datom to the translator's meta socket, `listener-meta-translator.sock`. The translator carries it to the Nexus's meta socket, `listener-meta.sock`, as a `listener-wire` `meta_call` frame that adds the caller, and carries the answer back the same way.
 
-Every type is generated from `ethos/meta.ethos` by Ethos Zero 36.0.0 into `src/generated.rs`; `build.rs` regenerates it at build and fails when the committed file differs. `ETHOS` is the authored source. The crate declares one type of its own, `Set`; every value it carries is imported from `listener-library` 0.4.0 (`Backend`, `BackendName`, `Delivery`, `Sequence`, `Retention`, `Term`, `Source`, `Segmenting`, `TextBudget`, `RecordingSettings`, `Wording`, `Configuration` and the rest). It holds no I/O and no behaviour, and does not depend on `signal-listener`, the contract of the ordinary socket.
+Every type is generated from `ethos/meta.ethos` by Ethos Zero 36.0.0 into `src/generated.rs`; `build.rs` regenerates it at build and fails when the committed file differs. `ETHOS` is the authored source. The crate declares one type of its own, `Set`; every value it carries is imported from `listener-library` 0.4.1 (`Backend`, `BackendName`, `Delivery`, `Sequence`, `Retention`, `Term`, `Source`, `Segmenting`, `TextBudget`, `RecordingSettings`, `Wording`, `Configuration` and the rest). It holds no I/O and no behaviour, and does not depend on `signal-listener`, the contract of the ordinary socket.
 
 ## Inputs
 

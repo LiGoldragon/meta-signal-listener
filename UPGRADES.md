@@ -1,5 +1,15 @@
 # Upgrades
 
+## 1.2.2 — on listener-library 0.4.1
+
+On listener-library 0.4.1 (885c77c). 1.2.0 and 1.2.1 were built on
+listener-library 0.4.0, in which `Delivery.Copied` had become a payload arm,
+changing `Set.Delivery` and the `Configuration`. 0.4.1 makes it a unit arm
+again. No type of this crate changes.
+
+To upgrade: repin the crate together with listener-library 0.4.1; do not use
+1.2.0 or 1.2.1.
+
 ## 1.2.1 — the docs corrected after audit
 
 From ListenerAstra's audit of 1.1.1 (sgav). The README names the endpoints: a
