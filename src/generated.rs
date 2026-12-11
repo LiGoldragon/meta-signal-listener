@@ -24,6 +24,12 @@ pub enum Set {
     CopyProgram(listener_library::Program),
     SecretProgram(listener_library::Program),
     AudioDirectory(listener_library::Directory),
+    LiveDirectory(listener_library::Directory),
+    Segmenting(listener_library::Segmenting),
+    Stall(listener_library::Stall),
+    Reopenings(listener_library::Reopenings),
+    StartDeadline(listener_library::StartDeadline),
+    DesktopDeadline(listener_library::DesktopDeadline),
     Budget(translator::DatomReadingBudget),
     RecordingSettings(listener_library::RecordingSettings),
 }
