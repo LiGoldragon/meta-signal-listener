@@ -1,52 +1,28 @@
-# meta-signal-listener - architecture
+# Architecture
 
-`meta-signal-listener` is the owner/meta wire contract for privileged Listener
-configuration. It is the authority companion to `signal-listener`.
-
-## Role
-
-The meta surface starts with the single operation needed by the first Listener
-slice:
+meta-signal-listener is the meta contract of Listener: the Input a client sends to the Nexus's meta socket and the Output that answers it. A client writes an Input as a datom; the translator reads it within its text limits and carries it, with its caller, to the Nexus, which answers it. `listener-wire`, in the listener repository, wraps this crate's `Input` and `Output` in its `meta_call` envelope, which carries the `Caller`, and holds the contract digest the two sides greet with. Ordinary traffic travels the other contract, `signal-listener`.
 
 ```text
-MetaListenerOperation                    MetaListenerReply
-Configure(ListenerDaemonConfiguration)   Configured(ConfigurationGeneration)
-                                          ConfigurationRejected(reason)
-                                          RequestUnimplemented(reason)
+client -> translator -> Nexus     (Input, carried with its caller)
+client <- translator <- Nexus     (Output)
 ```
 
-The configuration record is imported from `signal-listener` so daemon startup
-and meta reconfiguration share one typed identity. The initial configuration
-names the working socket, meta socket, capture store directory, default input,
-batch-on-stop transcription mode, and configured output targets starting with
-`SystemClipboard`.
+## What the crate holds
 
-## Owned
+- `ethos/meta.ethos`, the contract: its imports, its four inputs, its outputs and its one type, `Set`.
+- `src/generated.rs`, generated from it by Ethos Zero and committed. `build.rs` regenerates it with the pinned compiler during Cargo and Nix
+  builds, compares the bytes and refuses any typed import omission.
+- `src/lib.rs`, which re-exports the generated file and holds the constant `ETHOS`.
 
-- Listener owner/meta wire vocabulary.
-- The `Configure(ListenerDaemonConfiguration)` operation.
-- Typed configuration acknowledgement, rejection, and unimplemented replies.
-- Optional NOTA projection behind `nota-text`.
+The crate holds no I/O, no socket, no state and no behaviour. The generated
+`Answering` and `Answerable` give the Nexus the shape of its answers; the Nexus,
+the translator and the clients live in listener. Every value, the
+`Configuration` among them, lives in `listener-library`; this crate does not
+depend on `signal-listener`. Its generated `DIGEST` composes that library's
+`DIGEST`, and `Input` implements `signal::Contracted`. Listener's meta socket
+greets with the outer `listener-wire` envelope, not this nested contract by
+itself.
 
-## Not Owned
+## Versioning
 
-- Ordinary start/stop/status capture traffic lives in `signal-listener`.
-- Audio capture, durable disk write, transcription execution, clipboard
-  mutation, sockets, and daemon state live in `listener`.
-- Schema generation machinery lives in `schema-rust`.
-
-## Code Map
-
-- `schema/lib.schema` is the authored meta contract vocabulary.
-- `build.rs` imports the `signal-listener` schema directory through Cargo
-  metadata and runs `schema-rust`.
-- `src/schema/lib.rs` is the generated checked-in artifact.
-- `src/lib.rs` re-exports generated nouns and adds small accessors/aliases.
-- `tests/round_trip.rs` proves frame and NOTA round trips.
-
-## Invariants
-
-- This crate is wire-only: no daemon runtime, no actors, no storage, no Tokio.
-- The meta contract reuses `signal_listener::ListenerDaemonConfiguration`; it
-  does not mirror the configuration record.
-- Default builds are binary-first; NOTA projection is behind `nota-text`.
+A change of a type, an input or an output is a new version of the crate, written in UPGRADES.md. The Nexus, the translator and the clients are deployed together, each on the version of this crate that Listener pins.

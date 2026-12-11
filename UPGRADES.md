@@ -1,5 +1,22 @@
 # Upgrades
 
+## 1.1.2 — generated nested contract digest
+
+Regenerated the unchanged `ethos/meta.ethos` with Ethos Zero 41.0.1 on
+listener-library 0.3.1 and the named 5sxa cohort: Signal 16.0.0 (f8483cd),
+Datom Codec 0.41.0 (f95ddde) and Protos 0.37.0 (e1d7e96).
+
+The Rust API now exports `DIGEST`, composed from the meta declaration's own
+digest (`8904055470452086254`) and `listener_library::DIGEST`, and the generated
+`Input` implements `signal::Contracted`. The authored Ethos, its operations and
+outputs, the Datom vocabulary and the rkyv wire layout are unchanged.
+Generation reports no omitted imports.
+
+This inner contract is carried by Listener's `meta_call` envelope, whose digest
+is the one greeted on the meta socket. Do not move this crate alone: regenerate
+and deploy the outer contract, Nexus, translator, CLIs and outside clients
+together. The inner addition does not independently move the socket's greeting.
+
 ## 1.1.0 — Set::Budget takes TextBudget
 
 On listener-library 0.3.0, Signal 13 (5864ab8), datom-codec 0.40
