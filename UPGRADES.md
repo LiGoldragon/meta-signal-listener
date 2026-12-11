@@ -1,5 +1,14 @@
 # Upgrades
 
+## 1.1.3 — one contract generator
+
+The unchanged `ethos/meta.ethos` is regenerated with Ethos Zero 41.0.0
+(ab7a180) on listener-library 0.3.2 (6dfdf19), matching the generator used
+throughout the Signal 16 and Nexus 0.17 dependency graph. The generated Rust
+and `DIGEST` are byte-for-byte unchanged from 1.1.2; this revision removes the
+second Ethos Zero version from the build closure. Generation reports no
+omitted imports.
+
 ## 1.1.2 — generated nested contract digest
 
 Regenerated the unchanged `ethos/meta.ethos` with Ethos Zero 41.0.1 on

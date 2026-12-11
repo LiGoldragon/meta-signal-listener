@@ -2,7 +2,7 @@
 
 The Signal of the Listener Nexus's meta socket: the four inputs a client sends to set, read and watch Listener's configuration and to record a past text, and the output that answers each.
 
-Every type is generated from `ethos/meta.ethos` by the pinned Ethos Zero 41.0.1
+Every type is generated from `ethos/meta.ethos` by the pinned Ethos Zero 41.0.0
 into `src/generated.rs`; `build.rs` regenerates it during every Cargo or Nix
 build, compares the bytes and requires an empty typed omission list. `ETHOS` is
 the authored source. The crate declares one type of its own, `Set`; every value it
