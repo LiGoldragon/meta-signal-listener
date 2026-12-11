@@ -2,7 +2,8 @@
 
 Before editing this repo, read the contract-repo, Rust, Nix, and testing
 discipline named by the primary workspace. This repo owns only Listener's
-owner/meta configuration wire vocabulary.
+meta contract, `ethos/meta.ethos`.
 
-Changes to `schema/lib.schema` require regenerating `src/schema/lib.rs`, then
-running `nix flake check`.
+A change to `ethos/meta.ethos` comes with its regenerated `src/generated.rs`,
+which `build.rs` checks, a new version and an entry in UPGRADES.md. Run
+`nix flake check`.

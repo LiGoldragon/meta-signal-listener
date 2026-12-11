@@ -760,7 +760,7 @@ rec {
       };
       "meta-signal-listener" = rec {
         crateName = "meta-signal-listener";
-        version = "1.1.0";
+        version = "1.1.1";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "meta_signal_listener";

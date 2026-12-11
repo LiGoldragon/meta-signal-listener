@@ -1,5 +1,3 @@
-## Protos estate status
+# meta-signal-listener
 
-Stack: correct-new destination
-Status: active component contract, current checkout legacy-wired
-This checkout is not proof of correct-new adoption.
+This repository holds the meta contract of Listener: `ethos/meta.ethos`, `src/generated.rs` generated from it and checked by `build.rs`, and `src/lib.rs`. It holds no runtime; Listener's runtime and tests are in the listener and listener-tests repositories.

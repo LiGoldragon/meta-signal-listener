@@ -1,5 +1,12 @@
 # Upgrades
 
+## 1.1.1 — the docs describe the current contract
+
+The README and ARCHITECTURE (and AGENTS and skills) were rewritten to the
+current contract: they described an older one. The types are unchanged.
+
+To upgrade: repin the crate. Nothing else changes for a user or an operator.
+
 ## 1.1.0 — Set::Budget takes TextBudget
 
 On listener-library 0.3.0, Signal 13 (5864ab8), datom-codec 0.40
