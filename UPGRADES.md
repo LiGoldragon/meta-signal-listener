@@ -1,5 +1,13 @@
 # Upgrades
 
+## 1.2.4 — the README names what the crate declares
+
+A documentation revision after audit (whv7, jwbw finding 4): the README no
+longer says every value is imported. `Set` and the protocol's `Input` and
+`Output` are declared here; the configuration and the field values `Set`
+carries come from listener-library. No type, digest or dependency changes;
+1.2.3's `DIGEST`, 2569532915521211254, stands.
+
 ## 1.2.3 — the j820 and m83j lines meet
 
 Merges 1.2.2 on listener-library 0.4.1 (j820: `Set.Wording`, the docs corrected
