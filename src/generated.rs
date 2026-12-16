@@ -18,6 +18,7 @@ pub enum Set {
     RemoveBackend(listener_library::BackendName),
     Order(alloc::vec::Vec<listener_library::BackendName>),
     Delivery(listener_library::Delivery),
+    RetranscriptionDelivery(listener_library::Delivery),
     Sequence(listener_library::Sequence),
     AudioKept(listener_library::Retention),
     TextKept(listener_library::Retention),
@@ -148,7 +149,7 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(7248284158455440528i64),
+    ::signal::ContractDigest(7662144981755581011i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]

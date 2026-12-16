@@ -1,5 +1,24 @@
 # Upgrades
 
+## 1.4.0 — on listener-library 0.6.0: the retranscription delivery
+
+The meta contract of Listener 1.5.0. `ethos/meta.ethos` and
+`src/generated.rs` change; this crate repins listener-library 0.6.0
+(`f9e0d521`), whose `Configuration` gains `RetranscriptionDelivery.Delivery`.
+
+- `Set` gains `RetranscriptionDelivery.Delivery`, right after `Delivery`: it
+  changes the retranscription delivery while the Listener runs.
+
+The declaration's own digest changes from 7248284158455440528 to
+7662144981755581011, and the exported `DIGEST`, composed with
+`listener_library::DIGEST`, changes with the library. The outer Listener
+greeting digests change with it: move the Nexus, translator, CLIs and outside
+clients together.
+
+To upgrade: repin this crate together with listener-library 0.6.0 and
+regenerate; a client writes `Set.RetranscriptionDelivery` and reads a
+`Configuration` that carries it.
+
 ## 1.3.0 — on listener-library 0.5.0: the level interval
 
 The Listener proposal 2.2.0 in the meta contract. No source change: this crate
