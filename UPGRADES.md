@@ -1,5 +1,22 @@
 # Upgrades
 
+## 1.3.0 — on listener-library 0.5.0: the level interval
+
+The Listener proposal 2.2.0 in the meta contract. No source change: this crate
+repins listener-library 0.5.0 (`<rev>`), whose `RecordingSettings` gains a last
+field, `LevelInterval.Milliseconds`, and a new type `Level.Integer`. So
+`Set.RecordingSettings` and `Configuration` carry the level interval, and their
+wire layout changes.
+
+The declaration's own digest, `7248284158455440528`, stands; the exported
+`DIGEST`, composed with `listener_library::DIGEST`, changes. The outer
+Listener greeting digests change with it: move the Nexus, translator, CLIs and
+outside clients together.
+
+To upgrade: repin this crate together with listener-library 0.5.0 and
+regenerate; a client writes a `Set.RecordingSettings` and reads a
+`Configuration` with the interval as their last field.
+
 ## 1.2.4 — the README names what the crate declares
 
 A documentation revision after audit (whv7, jwbw finding 4): the README no
