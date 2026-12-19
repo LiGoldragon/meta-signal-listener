@@ -148,11 +148,68 @@ impl Answerable for Input {
     }
 }
 #[rustfmt::skip]
-pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(7662144981755581011i64),
-    &[::listener_library::DIGEST],
-);
+impl ::signal::Contracted for Set {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-1450654439103817253i64),
+        &[
+            <::listener_library::Backend as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::BackendName as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::BackendName as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Delivery as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Delivery as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Sequence as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Retention as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Retention as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Term as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Term as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Kilobits as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Source as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::HistoryLength as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Program as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Program as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Program as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Directory as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Directory as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Segmenting as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Stall as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Reopenings as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::StartDeadline as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::DesktopDeadline as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::TextBudget as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::RecordingSettings as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Wording as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
 #[rustfmt::skip]
 impl ::signal::Contracted for Input {
-    const CONTRACT_DIGEST: ::signal::ContractDigest = DIGEST;
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-5012502960771514524i64),
+        &[
+            <Set as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Moment as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Text as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Greeting for Input {
+    const GREETING: ::signal::ContractDigest = ::signal::Handshake::composed(
+        <Input as ::signal::Contracted>::CONTRACT_DIGEST,
+        &[<Output as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Output {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(2339436825479176075i64),
+        &[
+            <Set as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Configuration as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::JobId as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Configuration as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Set as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::UnknownBackend as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
 }
