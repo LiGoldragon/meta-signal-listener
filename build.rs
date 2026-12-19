@@ -9,7 +9,7 @@ fn main() {
     let generated = file.generate().expect("generated contract");
     assert!(
         generated.handwritten.is_empty(),
-        "meta contract has unresolved digest imports: {:?}",
+        "meta contract names hand-written types, which the build refuses: {:?}",
         generated.handwritten
     );
     assert_eq!(
