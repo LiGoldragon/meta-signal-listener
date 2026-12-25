@@ -2,18 +2,18 @@
 
 The meta contract of the Listener Nexus: the four inputs to set, read and watch Listener's configuration and to record a past text, and the output that answers each. A client writes an input as a datom to the translator's meta socket, `listener-meta-translator.sock`. The translator carries it to the Nexus's meta socket, `listener-meta.sock`, as a `listener-wire` `meta_call` frame that adds the caller, and carries the answer back the same way. The translator socket takes the inner `Input`; the Nexus socket takes the framed `listener-wire` Call.
 
-Every type is generated from `ethos/meta.ethos` by the pinned Ethos Zero 41.0.0 into `src/generated.rs`; `build.rs` regenerates it during every Cargo or Nix build, compares the bytes and requires an empty typed omission list. `ETHOS` is the authored source. Its own declarations are `Set` and the protocol's `Input` and `Output`; the configuration and every field value `Set` carries are imported from `listener-library` 0.8.0 (`Backend`, `BackendName`, `Delivery`, `Sequence`, `Retention`, `Term`, `Source`, `Segmenting`, `RecordingSettings`, `Configuration` and the rest). It holds no I/O and no behaviour, and does not depend on `signal-listener`, the contract of the ordinary socket.
+Every type is generated from `ethos/meta.ethos` by the pinned Ethos Zero 54.0.0 into `src/generated.rs`; `build.rs` regenerates it during every Cargo or Nix build, compares the bytes and requires an empty typed omission list. `ETHOS` is the authored source. Its own declarations are `Set` and the protocol's `Input` and `Output`; the configuration and every field value `Set` carries are imported from `listener-library` 0.9.0 (`Backend`, `BackendName`, `Delivery`, `Sequence`, `Retention`, `Term`, `Source`, `Segmenting`, `RecordingSettings`, `Configuration` and the rest). It holds no I/O and no behaviour, and does not depend on `signal-listener`, the contract of the ordinary socket.
 
-`DIGEST` is the generated digest of this declaration composed with `listener_library::DIGEST`; the declaration alone, before composition, is `6102498376176586376`, and the library's is `-7946450610123692157`. The generated `Input` implements `signal::Contracted` with that digest. The number belongs to this schema: it changes whenever the declaration or the library's declarations change.
+`DIGEST` composes the declaration with `listener_library::DIGEST`. The generated `Input` implements `signal::Greeting` with that digest on Signal 20.0.0.
 
 ## Inputs
 
-`Configure.Set` sets one value of the configuration, and `Set` has one case for each: `Backend`, `RemoveBackend.BackendName`, `Order.⟦BackendName⟧`, `Delivery`, `RetranscriptionDelivery.Delivery`, `Sequence`, `AudioKept.Retention`, `TextKept.Retention`, `AddTerm.Term`, `RemoveTerm.Term`, `Kilobits`, `Source`, `HistoryLength`, `PasteProgram.Program`, `CopyProgram.Program`, `SecretProgram.Program`, `AudioDirectory.Directory`, `LiveDirectory.Directory`, `Segmenting`, `Stall`, `Reopenings`, `StartDeadline`, `DesktopDeadline` and `RecordingSettings`. `RecordingSettings` and `Configuration` end with the level interval, `LevelInterval.Milliseconds`, since listener-library 0.5.0. The words he reads are not here: they are the translator's. `Configuration` reads the whole configuration. `Remember.{ Moment Text }` records a past text at a moment, and is the one input that is not configuration. `Subscribe` opens a stream of the configuration and its changes.
+`Configure.Set` sets one value of the configuration, and `Set` has one case for each: `Backend`, `RemoveBackend.BackendName`, `Order.⟦BackendName⟧`, `Delivery`, `RetranscriptionDelivery`, `Sequence`, `AudioKept`, `TextKept`, `Term`, `RemoveTerm.Term`, `Kilobits`, `Source`, `HistoryLength`, `PasteProgram`, `CopyProgram`, `SecretProgram`, `AudioDirectory`, `LiveDirectory`, `Segmenting`, `Stall`, `Reopenings`, `StartDeadline`, `DesktopDeadline` and `RecordingSettings`. `RecordingSettings` and `Configuration` end with the level interval, `LevelInterval.Milliseconds`, since listener-library 0.5.0. The words he reads are not here: they are the translator's. `Configuration` reads the whole configuration. `Remember.{ Moment Text }` records a past text at a moment, and is the one input that is not configuration. `Subscribe` opens a stream of the configuration and its changes.
 
 ```datom
 Configure.Kilobits.24
 Configure.Delivery.Kept
-Configure.Source.Named.fixture.monitor
+Configure.Source.SourceName.fixture.monitor
 Configuration
 Remember.{ 1700000000 «a past text» }
 Subscribe

@@ -18,20 +18,20 @@ pub enum Set {
     RemoveBackend(listener_library::BackendName),
     Order(alloc::vec::Vec<listener_library::BackendName>),
     Delivery(listener_library::Delivery),
-    RetranscriptionDelivery(listener_library::Delivery),
+    RetranscriptionDelivery(listener_library::RetranscriptionDelivery),
     Sequence(listener_library::Sequence),
-    AudioKept(listener_library::Retention),
-    TextKept(listener_library::Retention),
-    AddTerm(listener_library::Term),
+    AudioKept(listener_library::AudioKept),
+    TextKept(listener_library::TextKept),
+    Term(listener_library::Term),
     RemoveTerm(listener_library::Term),
     Kilobits(listener_library::Kilobits),
     Source(listener_library::Source),
     HistoryLength(listener_library::HistoryLength),
-    PasteProgram(listener_library::Program),
-    CopyProgram(listener_library::Program),
-    SecretProgram(listener_library::Program),
-    AudioDirectory(listener_library::Directory),
-    LiveDirectory(listener_library::Directory),
+    PasteProgram(listener_library::PasteProgram),
+    CopyProgram(listener_library::CopyProgram),
+    SecretProgram(listener_library::SecretProgram),
+    AudioDirectory(listener_library::AudioDirectory),
+    LiveDirectory(listener_library::LiveDirectory),
     Segmenting(listener_library::Segmenting),
     Stall(listener_library::Stall),
     Reopenings(listener_library::Reopenings),
@@ -147,10 +147,14 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(6102498376176586376i64),
+    ::signal::ContractDigest(-1546155296225462000i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]
 impl ::signal::Contracted for Input {
     const CONTRACT_DIGEST: ::signal::ContractDigest = DIGEST;
+}
+#[rustfmt::skip]
+impl ::signal::Greeting for Input {
+    const GREETING: ::signal::ContractDigest = DIGEST;
 }

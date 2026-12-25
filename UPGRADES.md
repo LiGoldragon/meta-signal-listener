@@ -1,5 +1,19 @@
 # Upgrades
 
+## 2.0.0 — typed settings with the new Ethos
+
+Write `Configure.Term.<term>` in place of `Configure.AddTerm.<term>`.
+The eight existing settings keep their Datom heads and now carry the
+named wrappers from listener-library: `RetranscriptionDelivery`,
+`AudioKept`, `TextKept`, `PasteProgram`, `CopyProgram`, `SecretProgram`,
+`AudioDirectory` and `LiveDirectory`. Use these wrappers in Rust; the
+archived layout is unchanged.
+
+Regenerate and deploy the paired Listener and clients together with
+listener-library 0.9.0, Ethos Zero 54.0.0, Datom Codec 0.43.0 and Signal
+20.0.0. The generated `Input` now implements `Greeting`; the composed
+digest changes.
+
 ## 1.6.0 — on listener-library 0.8.0: the words leave the settings
 
 The meta contract of Listener 1.8.0. `ethos/meta.ethos` and `src/generated.rs`
