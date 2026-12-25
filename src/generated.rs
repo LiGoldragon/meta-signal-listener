@@ -37,9 +37,7 @@ pub enum Set {
     Reopenings(listener_library::Reopenings),
     StartDeadline(listener_library::StartDeadline),
     DesktopDeadline(listener_library::DesktopDeadline),
-    Budget(listener_library::TextBudget),
     RecordingSettings(listener_library::RecordingSettings),
-    Wording(listener_library::Wording),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -149,7 +147,7 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(7662144981755581011i64),
+    ::signal::ContractDigest(6102498376176586376i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]

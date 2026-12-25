@@ -1,5 +1,26 @@
 # Upgrades
 
+## 1.6.0 — on listener-library 0.8.0: the words leave the settings
+
+The meta contract of Listener 1.8.0. `ethos/meta.ethos` and `src/generated.rs`
+change.
+
+- `Set` loses `Wording`: the words of a notice are the translator's, in the
+  file it is started with, and are changed there.
+- `Set` loses `Budget.TextBudget`, which nothing used.
+- `Configuration` loses the same two values.
+
+The declaration's own digest changes from 7662144981755581011 to
+6102498376176586376, and the exported `DIGEST`, composed with
+`listener_library::DIGEST`, changes with the library. The outer Listener
+greeting digests change with it: move the Nexus, translator, CLIs and outside
+clients together. 1.5 is a version of the line `notion-emission-digest`, which
+is not main.
+
+To upgrade: repin this crate together with listener-library 0.8.0; a client no
+longer writes `Configure.Wording` or `Configure.Budget`, and reads a
+`Configuration` that ends with the recording settings.
+
 ## 1.4.0 — on listener-library 0.6.0: the retranscription delivery
 
 The meta contract of Listener 1.5.0. `ethos/meta.ethos` and
