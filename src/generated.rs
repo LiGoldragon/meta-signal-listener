@@ -27,9 +27,6 @@ pub enum Set {
     Kilobits(listener_library::Kilobits),
     Source(listener_library::Source),
     HistoryLength(listener_library::HistoryLength),
-    PasteProgram(listener_library::PasteProgram),
-    CopyProgram(listener_library::CopyProgram),
-    SecretProgram(listener_library::SecretProgram),
     AudioDirectory(listener_library::AudioDirectory),
     Stall(listener_library::Stall),
     StartDeadline(listener_library::StartDeadline),
@@ -145,7 +142,7 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-8824271297766621683i64),
+    ::signal::ContractDigest(1648387631143652135i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]

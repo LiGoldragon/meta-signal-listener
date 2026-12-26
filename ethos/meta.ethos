@@ -5,13 +5,11 @@ Signal
   :listener_library:ConfigurationValue.Configuration
   :listener_library:RecordingSettings :listener_library:JobId :listener_library:Moment :listener_library:Text
   :listener_library:Seconds :listener_library:Stall :listener_library:StartDeadline :listener_library:DesktopDeadline
-  :listener_library:[ RetranscriptionDelivery AudioKept TextKept PasteProgram CopyProgram SecretProgram
-    AudioDirectory ] ]
+  :listener_library:[ RetranscriptionDelivery AudioKept TextKept AudioDirectory ] ]
 [ Configure.Set Configuration Remember.{ Moment Text } Subscribe ]
 [ Configured.Set Configuration.ConfigurationValue Remembered.JobId Subscribed.Stream<ConfigurationValue Set>
   Refused.[ UnknownBackend InvalidValue Unwritable ] ]
 [ Set.[ Backend RemoveBackend.BackendName Order.⟦BackendName⟧ Delivery
     RetranscriptionDelivery Sequence
     AudioKept TextKept Term RemoveTerm.Term Kilobits Source
-    HistoryLength PasteProgram CopyProgram SecretProgram
-    AudioDirectory Stall StartDeadline DesktopDeadline RecordingSettings ] ]
+    HistoryLength AudioDirectory Stall StartDeadline DesktopDeadline RecordingSettings ] ]

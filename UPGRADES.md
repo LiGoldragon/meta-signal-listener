@@ -1,5 +1,12 @@
 # Upgrades
 
+## 4.0.0 — the programs are set at the translator
+
+The meta contract of Listener 3.0.0, on listener-library 0.11.0. `Set` loses `PasteProgram`, `CopyProgram` and
+`SecretProgram`: they are set on the translator's tuning socket, in its own type.
+
+The digest changes with the types: deploy the Nexus, the translator and the clients together.
+
 ## 3.0.0 — the settings that were for cutting are gone
 
 The meta contract of Listener 2.0.0, on listener-library 0.10.0.

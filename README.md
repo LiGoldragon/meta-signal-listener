@@ -8,7 +8,7 @@ Every type is generated from `ethos/meta.ethos` by the pinned Ethos Zero 54.0.0 
 
 ## Inputs
 
-`Configure.Set` sets one value of the configuration, and `Set` has one case for each: `Backend`, `RemoveBackend.BackendName`, `Order.⟦BackendName⟧`, `Delivery`, `RetranscriptionDelivery`, `Sequence`, `AudioKept`, `TextKept`, `Term`, `RemoveTerm.Term`, `Kilobits`, `Source`, `HistoryLength`, `PasteProgram`, `CopyProgram`, `SecretProgram`, `AudioDirectory`, `Stall`, `StartDeadline`, `DesktopDeadline` and `RecordingSettings`. `RecordingSettings` ends with the level interval, `LevelInterval.Milliseconds`. The words he reads are not here: they are the translator's. `Configuration` reads the whole configuration. `Remember.{ Moment Text }` records a past text at a moment, and is the one input that is not configuration. `Subscribe` opens a stream of the configuration and its changes.
+`Configure.Set` sets one value of the configuration, and `Set` has one case for each: `Backend`, `RemoveBackend.BackendName`, `Order.⟦BackendName⟧`, `Delivery`, `RetranscriptionDelivery`, `Sequence`, `AudioKept`, `TextKept`, `Term`, `RemoveTerm.Term`, `Kilobits`, `Source`, `HistoryLength`, `AudioDirectory`, `Stall`, `StartDeadline`, `DesktopDeadline` and `RecordingSettings`. `RecordingSettings` ends with the level interval, `LevelInterval.Milliseconds`. The words he reads and the programs that are called are not here: they are the translator's. `Configuration` reads the whole configuration. `Remember.{ Moment Text }` records a past text at a moment, and is the one input that is not configuration. `Subscribe` opens a stream of the configuration and its changes.
 
 ```datom
 Configure.Kilobits.24
