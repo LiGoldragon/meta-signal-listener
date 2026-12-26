@@ -1,5 +1,16 @@
 # Upgrades
 
+## 6.0.0 — the Order is taken as it is given
+
+The meta contract of Listener 5.0.0, on listener-library 0.13.0.
+
+- `Set` loses `PublicationCapacity`: how far a reader may fall behind is no setting.
+- An `Order` that names a backend that is not there is `Configured`, and so is the removal of a backend that the
+  `Order` names. A `Begin` is then `Refused.UnknownBackend.<name>`.
+- `OpenAiRealtimeTranscription` has two values, the sample rate and the chunk.
+
+Deploy the Nexus, the translator and the clients together.
+
 ## 5.0.1 — the translator's mends
 
 listener-library 0.12.1, which pins the chosen translator at its mended revision. No type changes.

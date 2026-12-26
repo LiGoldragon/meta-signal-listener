@@ -1,7 +1,7 @@
 Signal
 [ :listener_library:Backend :listener_library:BackendName :listener_library:UnknownBackend :listener_library:Delivery
   :listener_library:Sequence :listener_library:Term
-  :listener_library:Kilobits :listener_library:Source :listener_library:HistoryLength :listener_library:PublicationCapacity
+  :listener_library:Kilobits :listener_library:Source :listener_library:HistoryLength
   :listener_library:ConfigurationValue.Configuration
   :listener_library:RecordingSettings :listener_library:JobId :listener_library:Moment :listener_library:Text
   :listener_library:Seconds :listener_library:Stall :listener_library:StartDeadline :listener_library:DesktopDeadline
@@ -12,5 +12,4 @@ Signal
 [ Set.[ Backend RemoveBackend.BackendName Order.⟦BackendName⟧ Delivery
     RetranscriptionDelivery Sequence
     AudioKept TextKept Term RemoveTerm.Term Kilobits Source
-    HistoryLength AudioDirectory Stall StartDeadline DesktopDeadline PublicationCapacity
-    RecordingSettings ] ]
+    HistoryLength AudioDirectory Stall StartDeadline DesktopDeadline RecordingSettings ] ]

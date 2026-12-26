@@ -23,7 +23,7 @@ Subscribe
 
 `Configured.Set` answers `Configure` with the value recorded. `Configuration.ConfigurationValue` answers `Configuration`, where `ConfigurationValue` is `listener-library`'s `Configuration` under another name, so that the input and its output keep their own names. `Remembered.JobId` answers `Remember`. `Subscribed` answers `Subscribe` with a `signal::Frame<Configuration, Set>`: `Opened` carries the configuration, `Changed` carries the `Set` made, and `Lagged` carries the whole configuration anew. In the Nexus the stream is a `signal::Stream`, held by the generated `Answer`. The crate also generates the traits `Answering` and `Answerable`; Listener's Nexus does not use them: its owner matches each Input and builds the `Answer` itself, and its dispatcher writes it out.
 
-`Refused.[ UnknownBackend InvalidValue Unwritable ]` may answer any input. `UnknownBackend` carries the name of a backend that the `Order` names or `RemoveBackend` removes and that is not there, or that is removed while the `Order` names it; `Unwritable` says that the store did not take the change.
+`Refused.[ UnknownBackend InvalidValue Unwritable ]` may answer any input. `UnknownBackend` carries the name of a backend that `RemoveBackend` removes and that is not there; an `Order` is taken as it is given, and it is the `Begin` that is refused while it names one that is not there; `Unwritable` says that the store did not take the change.
 
 ```datom
 Configured.Kilobits.24

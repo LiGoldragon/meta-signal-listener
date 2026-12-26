@@ -31,7 +31,6 @@ pub enum Set {
     Stall(listener_library::Stall),
     StartDeadline(listener_library::StartDeadline),
     DesktopDeadline(listener_library::DesktopDeadline),
-    PublicationCapacity(listener_library::PublicationCapacity),
     RecordingSettings(listener_library::RecordingSettings),
 }
 #[rustfmt::skip]
@@ -143,7 +142,7 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(4143485085342310651i64),
+    ::signal::ContractDigest(1648387631143652135i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]
