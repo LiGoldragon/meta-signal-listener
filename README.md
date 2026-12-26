@@ -1,10 +1,10 @@
 # meta-signal-listener
 
-The meta contract of the Listener Nexus: the four inputs to set, read and watch Listener's configuration and to record a past text, and the output that answers each. A client writes an input as a datom to the translator's meta socket, `listener-meta-translator.sock`. The translator carries it to the Nexus's meta socket, `listener-meta.sock`, as a `listener-wire` `meta_call` frame that adds the caller, and carries the answer back the same way. The translator socket takes the inner `Input`; the Nexus socket takes the framed `listener-wire` Call.
+The meta contract of the Listener Nexus: the four inputs to set, read and watch Listener's configuration and to record a past text, and the output that answers each. A client writes an input as a datom to the socket `translator-meta` in the Listener's place; the translator says it as a signal on the socket `nexus-meta`, and writes back each answer the Nexus gives. Another Nexus says its input on `nexus-meta` itself.
 
 Every type is generated from `ethos/meta.ethos` by the pinned Ethos Zero 54.0.0 into `src/generated.rs`; `build.rs` regenerates it during every Cargo or Nix build, compares the bytes and requires an empty typed omission list. `ETHOS` is the authored source. Its own declarations are `Set` and the protocol's `Input` and `Output`; the configuration and every field value `Set` carries are imported from `listener-library` (`Backend`, `BackendName`, `Delivery`, `Sequence`, `Retention`, `Term`, `Source`, `RecordingSettings`, `Configuration` and the rest). It holds no I/O and no behaviour, and does not depend on `signal-listener`, the contract of the ordinary socket.
 
-`DIGEST` composes the declaration with `listener_library::DIGEST`. The generated `Input` implements `signal::Greeting` with that digest on Signal 20.0.0.
+`DIGEST` composes the declaration with `listener_library::DIGEST`. No greeting is said with it: the Nexus and the translator are of one build.
 
 ## Inputs
 
