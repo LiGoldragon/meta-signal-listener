@@ -1,5 +1,15 @@
 # Upgrades
 
+## 3.0.0 — the settings that were for cutting are gone
+
+The meta contract of Listener 2.0.0, on listener-library 0.10.0.
+
+- `Set` loses `LiveDirectory`, `Segmenting` and `Reopenings`.
+- `Refused.Unwritable`: the store did not take the change. It was `InvalidValue`.
+- `RemoveBackend` of a backend that is not there, or that the `Order` names, is refused `UnknownBackend`.
+
+The digest changes with the types: deploy the Nexus, the translator and the clients together.
+
 ## 2.0.0 — typed settings with the new Ethos
 
 Write `Configure.Term.<term>` in place of `Configure.AddTerm.<term>`.

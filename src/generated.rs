@@ -31,10 +31,7 @@ pub enum Set {
     CopyProgram(listener_library::CopyProgram),
     SecretProgram(listener_library::SecretProgram),
     AudioDirectory(listener_library::AudioDirectory),
-    LiveDirectory(listener_library::LiveDirectory),
-    Segmenting(listener_library::Segmenting),
     Stall(listener_library::Stall),
-    Reopenings(listener_library::Reopenings),
     StartDeadline(listener_library::StartDeadline),
     DesktopDeadline(listener_library::DesktopDeadline),
     RecordingSettings(listener_library::RecordingSettings),
@@ -70,6 +67,7 @@ pub enum Input {
 pub enum Refused_Data {
     UnknownBackend(listener_library::UnknownBackend),
     InvalidValue,
+    Unwritable,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -147,7 +145,7 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-1546155296225462000i64),
+    ::signal::ContractDigest(-8824271297766621683i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]
