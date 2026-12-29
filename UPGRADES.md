@@ -1,5 +1,15 @@
 # Upgrades
 
+## 6.1.0 — the declaration is Logos
+
+Rust callers use `meta_signal_listener::LOGOS` instead of `meta_signal_listener::ETHOS`.
+Logos Zero 55.0.0 replaces Ethos Zero 54.0.0. The contract types, digests and wire
+are unchanged from 6.0.0.
+Use this release with listener-library 0.13.1.
+
+When upgrading Listener itself to 5.x, a store older than format 6 must first
+be opened once by Listener 1.9.0.
+
 ## 6.0.0 — the Order is taken as it is given
 
 The meta contract of Listener 5.0.0, on listener-library 0.13.0.
