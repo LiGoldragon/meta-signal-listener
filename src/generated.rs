@@ -40,6 +40,30 @@ pub struct Continuity {
     pub session_length: SessionLength,
 }
 #[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct RepeatCount(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct MaxPhraseWords(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct RepeatLimit {
+    pub repeat_count: RepeatCount,
+    pub max_phrase_words: MaxPhraseWords,
+}
+#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
 #[cfg_attr(
     feature = "datom",
@@ -88,6 +112,8 @@ pub enum Input {
     Subscribe,
     SetContinuity(Continuity),
     ReadContinuity,
+    SetRepeatLimit(core::option::Option<RepeatLimit>),
+    ReadRepeatLimit,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -113,6 +139,8 @@ pub enum Output {
     Subscribed(signal::Frame<listener_library::Configuration, Set>),
     ContinuitySet(Continuity),
     ContinuityRead(Continuity),
+    RepeatLimitSet(core::option::Option<RepeatLimit>),
+    RepeatLimitRead(core::option::Option<RepeatLimit>),
     Refused(Refused_Data),
 }
 #[rustfmt::skip]
@@ -143,6 +171,13 @@ pub trait Answering {
         continuity: &Continuity,
     ) -> core::result::Result<Continuity, Output>;
     fn read_continuity(&self) -> core::result::Result<Continuity, Output>;
+    fn set_repeat_limit(
+        &self,
+        repeat_limit_option: &core::option::Option<RepeatLimit>,
+    ) -> core::result::Result<core::option::Option<RepeatLimit>, Output>;
+    fn read_repeat_limit(
+        &self,
+    ) -> core::result::Result<core::option::Option<RepeatLimit>, Output>;
 }
 #[rustfmt::skip]
 pub trait Answerable {
@@ -192,12 +227,26 @@ impl Answerable for Input {
                         .map_or_else(|refusal| refusal, Output::ContinuityRead),
                 )
             }
+            Input::SetRepeatLimit(carried) => {
+                Answer::Once(
+                    nexus
+                        .set_repeat_limit(carried)
+                        .map_or_else(|refusal| refusal, Output::RepeatLimitSet),
+                )
+            }
+            Input::ReadRepeatLimit => {
+                Answer::Once(
+                    nexus
+                        .read_repeat_limit()
+                        .map_or_else(|refusal| refusal, Output::RepeatLimitRead),
+                )
+            }
         }
     }
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-1165579097614471791i64),
+    ::signal::ContractDigest(3535963250478729120i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]
