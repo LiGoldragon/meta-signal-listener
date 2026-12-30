@@ -9,7 +9,7 @@ client <- translator <- Nexus     (Output)
 
 ## What the crate holds
 
-- `logos/meta.logos`, the contract: its imports, its four inputs, its outputs and its one type, `Set`, which has one arm for each value of the configuration.
+- `logos/meta.logos`, the contract: its imports, its inputs, its outputs, `Set`, which has one arm for each value of the configuration, and the settings that are set by themselves: `Continuity`, `RepeatLimit`, `HearingRules` and `WaitingSound`.
 - `src/generated.rs`, generated from it by Logos Zero and committed. `build.rs` regenerates it with the pinned compiler during Cargo and Nix builds, compares the bytes and refuses any typed import omission.
 - `src/lib.rs`, which re-exports the generated file and holds the constant `LOGOS`.
 

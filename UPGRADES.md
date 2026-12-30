@@ -1,5 +1,9 @@
 # Upgrades
 
+## 6.2.0 — Hearing rules and waiting sound
+
+`SetHearingRules` and `ReadHearingRules` set and read how a long recording is cut in parts and which answer of a backend is broken. `SetWaitingSound` and `ReadWaitingSound` set and read how much encoded sound may wait for the disk before it is told, and at most. The two inputs, their outputs and their types are new; nothing else changes. The wire is that of a new version: the Nexus, the Translator and the clients are updated together.
+
 ## 6.1.3 — Listener continuity audit
 
 SetRepeatLimit and ReadRepeatLimit set or read an optional limit for repeated phrases.

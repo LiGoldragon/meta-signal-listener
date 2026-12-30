@@ -69,6 +69,88 @@ pub struct RepeatLimit {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+pub struct PauseSearch(pub listener_library::Seconds);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct PauseLength(pub listener_library::Milliseconds);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct Loudness(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct AudibleTime(pub listener_library::Milliseconds);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum AnswerFlaw {
+    EmptyPiece,
+    RepeatedPhrase,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct BrokenAnswer(pub alloc::vec::Vec<AnswerFlaw>);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct HearingRules {
+    pub pause_search: PauseSearch,
+    pub pause_length: PauseLength,
+    pub loudness: Loudness,
+    pub audible_time: AudibleTime,
+    pub broken_answer: BrokenAnswer,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct NoticeBytes(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct HeldBytes(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct WaitingSound {
+    pub notice_bytes: NoticeBytes,
+    pub held_bytes: HeldBytes,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub enum Set {
     Backend(listener_library::Backend),
     RemoveBackend(listener_library::BackendName),
@@ -114,6 +196,10 @@ pub enum Input {
     ReadContinuity,
     SetRepeatLimit(core::option::Option<RepeatLimit>),
     ReadRepeatLimit,
+    SetHearingRules(HearingRules),
+    ReadHearingRules,
+    SetWaitingSound(WaitingSound),
+    ReadWaitingSound,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -141,6 +227,10 @@ pub enum Output {
     ContinuityRead(Continuity),
     RepeatLimitSet(core::option::Option<RepeatLimit>),
     RepeatLimitRead(core::option::Option<RepeatLimit>),
+    HearingRulesSet(HearingRules),
+    HearingRulesRead(HearingRules),
+    WaitingSoundSet(WaitingSound),
+    WaitingSoundRead(WaitingSound),
     Refused(Refused_Data),
 }
 #[rustfmt::skip]
@@ -178,6 +268,16 @@ pub trait Answering {
     fn read_repeat_limit(
         &self,
     ) -> core::result::Result<core::option::Option<RepeatLimit>, Output>;
+    fn set_hearing_rules(
+        &self,
+        hearing_rules: &HearingRules,
+    ) -> core::result::Result<HearingRules, Output>;
+    fn read_hearing_rules(&self) -> core::result::Result<HearingRules, Output>;
+    fn set_waiting_sound(
+        &self,
+        waiting_sound: &WaitingSound,
+    ) -> core::result::Result<WaitingSound, Output>;
+    fn read_waiting_sound(&self) -> core::result::Result<WaitingSound, Output>;
 }
 #[rustfmt::skip]
 pub trait Answerable {
@@ -241,12 +341,40 @@ impl Answerable for Input {
                         .map_or_else(|refusal| refusal, Output::RepeatLimitRead),
                 )
             }
+            Input::SetHearingRules(carried) => {
+                Answer::Once(
+                    nexus
+                        .set_hearing_rules(carried)
+                        .map_or_else(|refusal| refusal, Output::HearingRulesSet),
+                )
+            }
+            Input::ReadHearingRules => {
+                Answer::Once(
+                    nexus
+                        .read_hearing_rules()
+                        .map_or_else(|refusal| refusal, Output::HearingRulesRead),
+                )
+            }
+            Input::SetWaitingSound(carried) => {
+                Answer::Once(
+                    nexus
+                        .set_waiting_sound(carried)
+                        .map_or_else(|refusal| refusal, Output::WaitingSoundSet),
+                )
+            }
+            Input::ReadWaitingSound => {
+                Answer::Once(
+                    nexus
+                        .read_waiting_sound()
+                        .map_or_else(|refusal| refusal, Output::WaitingSoundRead),
+                )
+            }
         }
     }
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(3535963250478729120i64),
+    ::signal::ContractDigest(5728406980936899196i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]

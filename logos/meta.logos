@@ -4,12 +4,15 @@ Signal
   :listener_library:Kilobits :listener_library:Source :listener_library:HistoryLength
   :listener_library:ConfigurationValue.Configuration
   :listener_library:RecordingSettings :listener_library:JobId :listener_library:Moment :listener_library:Text
-  :listener_library:Seconds :listener_library:Stall :listener_library:StartDeadline :listener_library:DesktopDeadline
+  :listener_library:[ Seconds Milliseconds ] :listener_library:Stall :listener_library:StartDeadline :listener_library:DesktopDeadline
   :listener_library:[ RetranscriptionDelivery AudioKept TextKept AudioDirectory ] ]
-[ Configure.Set Configuration Remember.{ Moment Text } Subscribe SetContinuity.Continuity ReadContinuity SetRepeatLimit.Option<RepeatLimit> ReadRepeatLimit ]
+[ Configure.Set Configuration Remember.{ Moment Text } Subscribe SetContinuity.Continuity ReadContinuity SetRepeatLimit.Option<RepeatLimit> ReadRepeatLimit
+  SetHearingRules.HearingRules ReadHearingRules SetWaitingSound.WaitingSound ReadWaitingSound ]
 [ Configured.Set Configuration.ConfigurationValue Remembered.JobId Subscribed.Stream<ConfigurationValue Set>
   ContinuitySet.Continuity ContinuityRead.Continuity
   RepeatLimitSet.Option<RepeatLimit> RepeatLimitRead.Option<RepeatLimit>
+  HearingRulesSet.HearingRules HearingRulesRead.HearingRules
+  WaitingSoundSet.WaitingSound WaitingSoundRead.WaitingSound
   Refused.[ UnknownBackend InvalidValue Unwritable ] ]
 [ PieceLimit.Option<Seconds>
   LongNotice.Option<Seconds>
@@ -18,6 +21,16 @@ Signal
   RepeatCount.Integer
   MaxPhraseWords.Integer
   RepeatLimit.{ RepeatCount MaxPhraseWords }
+  PauseSearch.Seconds              ; how far before the end of a part its cut is looked for
+  PauseLength.Milliseconds         ; how long the quietest moment is that a part is cut in
+  Loudness.Integer                 ; decibels, of which full scale is 0
+  AudibleTime.Milliseconds         ; how much of a part is louder than that, when there is something to hear
+  AnswerFlaw.[ EmptyPiece RepeatedPhrase ]
+  BrokenAnswer.⟦AnswerFlaw⟧        ; an answer with one of these is broken: the next backend is asked
+  HearingRules.{ PauseSearch PauseLength Loudness AudibleTime BrokenAnswer }
+  NoticeBytes.Integer              ; encoded sound that waits for the disk when he is told
+  HeldBytes.Integer                ; and when the recording is ended, with all of it kept
+  WaitingSound.{ NoticeBytes HeldBytes }
   Set.[ Backend RemoveBackend.BackendName Order.⟦BackendName⟧ Delivery
     RetranscriptionDelivery Sequence
     AudioKept TextKept Term RemoveTerm.Term Kilobits Source
