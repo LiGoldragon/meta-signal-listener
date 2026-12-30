@@ -13,6 +13,38 @@ extern crate alloc;
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+pub struct PieceLimit(pub core::option::Option<listener_library::Seconds>);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct LongNotice(pub core::option::Option<listener_library::Seconds>);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct SessionLength(pub core::option::Option<listener_library::Seconds>);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct Continuity {
+    pub piece_limit: PieceLimit,
+    pub long_notice: LongNotice,
+    pub session_length: SessionLength,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub enum Set {
     Backend(listener_library::Backend),
     RemoveBackend(listener_library::BackendName),
@@ -54,6 +86,8 @@ pub enum Input {
     Configuration,
     Remember(Remember_Data),
     Subscribe,
+    SetContinuity(Continuity),
+    ReadContinuity,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -77,6 +111,8 @@ pub enum Output {
     Configuration(listener_library::Configuration),
     Remembered(listener_library::JobId),
     Subscribed(signal::Frame<listener_library::Configuration, Set>),
+    ContinuitySet(Continuity),
+    ContinuityRead(Continuity),
     Refused(Refused_Data),
 }
 #[rustfmt::skip]
@@ -102,6 +138,11 @@ pub trait Answering {
         signal::Stream<listener_library::Configuration, Set>,
         Output,
     >;
+    fn set_continuity(
+        &self,
+        continuity: &Continuity,
+    ) -> core::result::Result<Continuity, Output>;
+    fn read_continuity(&self) -> core::result::Result<Continuity, Output>;
 }
 #[rustfmt::skip]
 pub trait Answerable {
@@ -137,12 +178,26 @@ impl Answerable for Input {
             Input::Subscribe => {
                 nexus.subscribe().map_or_else(Answer::Once, Answer::Subscribed)
             }
+            Input::SetContinuity(carried) => {
+                Answer::Once(
+                    nexus
+                        .set_continuity(carried)
+                        .map_or_else(|refusal| refusal, Output::ContinuitySet),
+                )
+            }
+            Input::ReadContinuity => {
+                Answer::Once(
+                    nexus
+                        .read_continuity()
+                        .map_or_else(|refusal| refusal, Output::ContinuityRead),
+                )
+            }
         }
     }
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(1648387631143652135i64),
+    ::signal::ContractDigest(-1165579097614471791i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]

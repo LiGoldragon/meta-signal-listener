@@ -6,10 +6,15 @@ Signal
   :listener_library:RecordingSettings :listener_library:JobId :listener_library:Moment :listener_library:Text
   :listener_library:Seconds :listener_library:Stall :listener_library:StartDeadline :listener_library:DesktopDeadline
   :listener_library:[ RetranscriptionDelivery AudioKept TextKept AudioDirectory ] ]
-[ Configure.Set Configuration Remember.{ Moment Text } Subscribe ]
+[ Configure.Set Configuration Remember.{ Moment Text } Subscribe SetContinuity.Continuity ReadContinuity ]
 [ Configured.Set Configuration.ConfigurationValue Remembered.JobId Subscribed.Stream<ConfigurationValue Set>
+  ContinuitySet.Continuity ContinuityRead.Continuity
   Refused.[ UnknownBackend InvalidValue Unwritable ] ]
-[ Set.[ Backend RemoveBackend.BackendName Order.⟦BackendName⟧ Delivery
+[ PieceLimit.Option<Seconds>
+  LongNotice.Option<Seconds>
+  SessionLength.Option<Seconds>
+  Continuity.{ PieceLimit LongNotice SessionLength }
+  Set.[ Backend RemoveBackend.BackendName Order.⟦BackendName⟧ Delivery
     RetranscriptionDelivery Sequence
     AudioKept TextKept Term RemoveTerm.Term Kilobits Source
     HistoryLength AudioDirectory Stall StartDeadline DesktopDeadline RecordingSettings ] ]
